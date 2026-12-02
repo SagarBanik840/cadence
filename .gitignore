@@ -13,3 +13,9 @@ __pycache__/
 *.bak
 .DS_Store
 Thumbs.db
+
+
+main.py
+GLOSSARY.md
+generate_report.py
+screenshot_helper.py
