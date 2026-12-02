@@ -1,0 +1,15 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Backups and OS files
+*.bak
+.DS_Store
+Thumbs.db
