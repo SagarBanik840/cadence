@@ -5,9 +5,11 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
+from cadence.analytics import analyze_productivity, format_productivity_report
 from cadence.exceptions import CadenceError, StorageError, TaskNotFoundError, ValidationError
 from cadence.manager import TaskManager
 from cadence.models import CATEGORIES, PRIORITIES, STATUSES, Task
+from cadence.visualizer import generate_all_charts
 
 
 def _truncate(text: str, width: int) -> str:
@@ -282,7 +284,23 @@ class CadenceCLI:
 
     def _handle_analytics(self) -> None:
         print("\n--- Productivity Analytics & Charts ---")
-        print("[INFO] Analytics module will be connected in Phase 3.")
+        tasks = self.manager.list_tasks()
+        summary = analyze_productivity(tasks)
+        print(format_productivity_report(summary))
+
+        if summary["is_empty"]:
+            print("[INFO] Skipping chart generation because there are no tasks.")
+            return
+
+        charts = generate_all_charts(summary, self.charts_dir)
+        print(f"\n[OK] Generated {len(charts)} chart(s) in {self.charts_dir}:")
+        for path in charts:
+            print(f"  - {path}")
+        if summary["status_counts"].get("Completed", 0) == 0:
+            print(
+                "[INFO] Completion-only charts (priority timeliness & effort comparison) "
+                "were skipped because no tasks are Completed yet."
+            )
 
     def _handle_data_tools(self) -> None:
         print("\n--- Data Tools ---")
