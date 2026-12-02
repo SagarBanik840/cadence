@@ -1,4 +1,4 @@
-"""Generate a detailed, easy-to-understand 100-mark Capstone PDF report for Cadence."""
+"""Generate a clean, authentic 100-mark Capstone PDF report for Cadence."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 
 from fpdf import FPDF
 from fpdf.fonts import FontFace
+from PIL import Image
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -20,20 +21,22 @@ from cadence.visualizer import generate_all_charts  # noqa: E402
 
 SAMPLE_FILE = ROOT_DIR / "data" / "sample_tasks.json"
 CHARTS_DIR = ROOT_DIR / "outputs" / "charts"
+SCREENSHOTS_DIR = ROOT_DIR / "outputs" / "screenshots"
 OUTPUT_PDF = ROOT_DIR / "report" / "Cadence_Capstone_Report.pdf"
 
-# Clean, minimal academic color palette (RGB)
-NAVY = (28, 55, 92)
-TEAL = (38, 148, 134)
-TEXT = (38, 46, 56)
-MUTED = (98, 110, 124)
-LIGHT_BG = (244, 247, 250)
-CALLOUT_BG = (238, 248, 246)
-BORDER = (208, 217, 226)
+# Understated, authentic academic monochrome palette (RGB)
+INK = (24, 28, 34)
+BODY = (46, 52, 60)
+MUTED = (102, 110, 120)
+RULE = (205, 210, 218)
+HEADER_BG = (238, 241, 245)
+ZEBRA_BG = (250, 251, 252)
+BOX_BG = (246, 247, 249)
+ACCENT_LINE = (75, 85, 99)
 
 
 class CapstoneReportPDF(FPDF):
-    """Clean academic PDF layout with auto-wrapping tables and callout boxes."""
+    """Authentic, minimal academic PDF layout with auto-wrapping tables and crisp figures."""
 
     def __init__(self) -> None:
         super().__init__(orientation="P", unit="mm", format="A4")
@@ -53,11 +56,14 @@ class CapstoneReportPDF(FPDF):
             align="L",
         )
         self.ln(6.2)
-        self.set_draw_color(*BORDER)
+        self.set_draw_color(*RULE)
+        self.set_line_width(0.25)
         self.line(18, self.get_y(), 192, self.get_y())
         self.ln(3.5)
 
     def footer(self) -> None:
+        if self.page_no() == 1:
+            return
         self.set_y(-12.5)
         self.set_font("Helvetica", "", 8.2)
         self.set_text_color(*MUTED)
@@ -70,92 +76,119 @@ class CapstoneReportPDF(FPDF):
 
     def section_heading(self, title: str) -> None:
         self.ln(1)
-        self.set_font("Helvetica", "B", 13.0)
-        self.set_text_color(*NAVY)
-        self.cell(0, 7.5, title, new_x="LMARGIN", new_y="NEXT")
-        self.set_draw_color(*TEAL)
-        self.set_line_width(0.6)
-        self.line(18, self.get_y(), 62, self.get_y())
-        self.set_line_width(0.2)
+        self.set_font("Helvetica", "B", 12.6)
+        self.set_text_color(*INK)
+        self.cell(0, 7.2, title, new_x="LMARGIN", new_y="NEXT")
+        self.set_draw_color(*RULE)
+        self.set_line_width(0.25)
+        self.line(18, self.get_y(), 192, self.get_y())
         self.ln(3.5)
 
     def sub_heading(self, title: str) -> None:
-        self.ln(1.5)
-        self.set_font("Helvetica", "B", 10.2)
-        self.set_text_color(*NAVY)
-        self.cell(0, 6.0, title, new_x="LMARGIN", new_y="NEXT")
-        self.ln(0.8)
+        self.ln(1.4)
+        self.set_font("Helvetica", "B", 10.0)
+        self.set_text_color(*INK)
+        self.cell(0, 5.8, title, new_x="LMARGIN", new_y="NEXT")
+        self.ln(0.7)
 
     def body_text(self, text: str) -> None:
         self.set_font("Helvetica", "", 9.3)
-        self.set_text_color(*TEXT)
-        self.multi_cell(0, 4.9, text)
-        self.ln(1.8)
+        self.set_text_color(*BODY)
+        self.multi_cell(0, 4.9, text, align="L", new_x="LMARGIN", new_y="NEXT")
+        self.ln(1.6)
 
     def bullet(self, lead: str, text: str = "") -> None:
         self.set_x(21)
-        self.set_text_color(*TEXT)
+        self.set_text_color(*BODY)
         if text:
-            self.set_font("Helvetica", "B", 9.1)
-            self.write(4.8, f"- {lead}: ")
-            self.set_font("Helvetica", "", 9.1)
-            self.multi_cell(0, 4.8, text)
+            self.set_font("Helvetica", "B", 9.0)
+            self.write(4.7, f"- {lead}: ")
+            self.set_font("Helvetica", "", 9.0)
+            self.multi_cell(0, 4.7, text, align="L", new_x="LMARGIN", new_y="NEXT")
         else:
-            self.set_font("Helvetica", "", 9.1)
-            self.multi_cell(171, 4.8, f"- {lead}")
-        self.ln(0.7)
+            self.set_font("Helvetica", "", 9.0)
+            self.multi_cell(171, 4.7, f"- {lead}", align="L", new_x="LMARGIN", new_y="NEXT")
+        self.ln(0.6)
 
     def callout_box(self, title: str, text: str) -> None:
-        """Draw a soft teal-tinted callout box for plain-English explanations."""
+        """Draw a quiet, understated light-gray note box with a thin slate left accent."""
+        y_start = self.get_y()
         self.set_x(18)
-        self.set_fill_color(*CALLOUT_BG)
-        self.set_draw_color(*TEAL)
-        self.set_line_width(0.35)
+        self.set_fill_color(*BOX_BG)
+        self.set_draw_color(*RULE)
+        self.set_line_width(0.2)
 
-        self.set_font("Helvetica", "B", 9.0)
-        self.set_text_color(*NAVY)
+        self.set_font("Helvetica", "B", 8.9)
+        self.set_text_color(*INK)
         self.multi_cell(
             174,
             5.2,
-            f" {title}",
+            f"  {title}",
             border="LTR",
             fill=True,
+            align="L",
             new_x="LMARGIN",
             new_y="NEXT",
         )
         self.set_x(18)
-        self.set_font("Helvetica", "", 8.8)
-        self.set_text_color(*TEXT)
+        self.set_font("Helvetica", "", 8.7)
+        self.set_text_color(*BODY)
         self.multi_cell(
             174,
             4.6,
-            f" {text}",
+            f"  {text}",
             border="LBR",
             fill=True,
+            align="L",
             new_x="LMARGIN",
             new_y="NEXT",
         )
-        self.set_line_width(0.2)
+        y_end = self.get_y()
+
+        # Crisp thin left accent stripe
+        self.set_fill_color(*ACCENT_LINE)
+        self.rect(18, y_start, 0.85, y_end - y_start, style="F")
         self.set_fill_color(255, 255, 255)
         self.ln(2.2)
 
     def code_block(self, text: str, font_size: float = 7.2) -> None:
         self.set_x(18)
-        self.set_fill_color(*LIGHT_BG)
-        self.set_draw_color(*BORDER)
+        self.set_fill_color(*BOX_BG)
+        self.set_draw_color(*RULE)
+        self.set_line_width(0.25)
         self.set_font("Courier", "", font_size)
-        self.set_text_color(30, 36, 44)
+        self.set_text_color(32, 36, 42)
         self.multi_cell(
             174,
             3.7,
             text,
             border=1,
             fill=True,
+            align="L",
             new_x="LMARGIN",
             new_y="NEXT",
         )
         self.set_fill_color(255, 255, 255)
         self.ln(2.2)
+
+    def screenshot_figure(self, image_path: Path, caption: str, width: float = 164.0) -> None:
+        """Render a centered, subtly framed real screenshot with a clean figure caption."""
+        with Image.open(image_path) as im:
+            img_w, img_h = im.size
+        height = width * (img_h / img_w)
+        x = (210.0 - width) / 2.0
+        y = self.get_y()
+
+        self.image(str(image_path), x=x, y=y, w=width, h=height)
+        self.set_draw_color(*RULE)
+        self.set_line_width(0.3)
+        self.rect(x, y, width, height, style="D")
+        self.set_y(y + height + 1.8)
+
+        self.set_font("Helvetica", "I", 8.3)
+        self.set_text_color(*MUTED)
+        self.multi_cell(0, 4.2, caption, align="C", new_x="LMARGIN", new_y="NEXT")
+        self.ln(2.8)
 
     def auto_table(
         self,
@@ -165,17 +198,18 @@ class CapstoneReportPDF(FPDF):
         font_size: float = 8.4,
         compact: bool = False,
     ) -> None:
-        """Render a clean auto-wrapping table with zero cell text overflow."""
+        """Render an understated academic table with light-gray headers and auto-wrapping cells."""
         self.set_x(18)
         self.set_fill_color(255, 255, 255)
         self.set_font("Helvetica", "", font_size)
-        self.set_text_color(*TEXT)
-        self.set_draw_color(*BORDER)
+        self.set_text_color(*BODY)
+        self.set_draw_color(*RULE)
+        self.set_line_width(0.2)
 
         heading_style = FontFace(
             emphasis="BOLD",
-            color=(255, 255, 255),
-            fill_color=NAVY,
+            color=INK,
+            fill_color=HEADER_BG,
         )
         line_h = 3.9 if compact else 4.4
         pad = (1.0, 1.6, 1.0, 1.6) if compact else (1.4, 2.0, 1.4, 2.0)
@@ -183,7 +217,7 @@ class CapstoneReportPDF(FPDF):
         with self.table(
             col_widths=col_widths,
             headings_style=heading_style,
-            cell_fill_color=LIGHT_BG,
+            cell_fill_color=ZEBRA_BG,
             cell_fill_mode="ROWS",
             line_height=line_h,
             padding=pad,
@@ -202,7 +236,7 @@ class CapstoneReportPDF(FPDF):
 
 
 def build_report() -> Path:
-    """Build the restructured 13-page 100-mark Capstone PDF report."""
+    """Build the authentic, minimal 13-page 100-mark Capstone PDF report."""
     tasks, _ = JsonTaskStorage(SAMPLE_FILE).load()
     summary = analyze_productivity(tasks, today=date(2026, 12, 2))
     generate_all_charts(summary, CHARTS_DIR)
@@ -213,72 +247,135 @@ def build_report() -> Path:
     pdf = CapstoneReportPDF()
 
     # =========================================================================
-    # PAGE 1: FORMAL COVER PAGE & DECLARATION
+    # PAGE 1: AUTHENTIC, SIMPLE ACADEMIC COVER PAGE
     # =========================================================================
     pdf.add_page()
-    pdf.set_fill_color(*NAVY)
-    pdf.rect(18, 18, 174, 3.0, style="F")
-    pdf.set_fill_color(*TEAL)
-    pdf.rect(18, 21.5, 58, 1.2, style="F")
     pdf.ln(14)
 
-    pdf.set_font("Helvetica", "B", 11.5)
-    pdf.set_text_color(*NAVY)
-    pdf.cell(0, 6.5, "K.R. MANGALAM UNIVERSITY, GURUGRAM", new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font("Helvetica", "", 9.8)
+    # University Identity (Centered, timeless academic style)
+    pdf.set_font("Helvetica", "B", 14.5)
+    pdf.set_text_color(*INK)
+    pdf.cell(0, 7.5, "K.R. MANGALAM UNIVERSITY", align="C", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.set_font("Helvetica", "", 10.0)
+    pdf.set_text_color(*MUTED)
+    pdf.cell(0, 5.5, "Gurugram, Haryana", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 5.5, "School of Engineering and Technology", align="C", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.ln(8)
+    pdf.set_draw_color(*RULE)
+    pdf.set_line_width(0.3)
+    pdf.line(78, pdf.get_y(), 132, pdf.get_y())
+    pdf.ln(10)
+
+    # Report Type & Course Label
+    pdf.set_font("Helvetica", "", 9.5)
+    pdf.set_text_color(*MUTED)
+    pdf.cell(0, 5.5, "PYTHON PROGRAMMING CAPSTONE PROJECT REPORT", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(
+        0,
+        5.5,
+        "Programming for Problem Solving Using Python (CSE101, Sec-C)",
+        align="C",
+        new_x="LMARGIN",
+        new_y="NEXT",
+    )
+
+    pdf.ln(12)
+
+    # Project Title & Centered Subtitle (no stretched justification)
+    pdf.set_font("Helvetica", "B", 26.0)
+    pdf.set_text_color(*INK)
+    pdf.cell(0, 12.0, "Cadence", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
+
+    pdf.set_font("Helvetica", "", 11.5)
+    pdf.set_text_color(*BODY)
+    pdf.set_x(28)
+    pdf.multi_cell(
+        154,
+        6.2,
+        "An Integrated Python Productivity Management, Analytics, and Visual Insights System",
+        align="C",
+        new_x="LMARGIN",
+        new_y="NEXT",
+    )
+
+    pdf.ln(14)
+    pdf.set_draw_color(*RULE)
+    pdf.set_line_width(0.3)
+    pdf.line(35, pdf.get_y(), 175, pdf.get_y())
+    pdf.ln(12)
+
+    # Classic Two-Column Academic Submission Block
+    y_cols = pdf.get_y()
+    left_x = 26
+    right_x = 114
+
+    pdf.set_xy(left_x, y_cols)
+    pdf.set_font("Helvetica", "B", 8.8)
+    pdf.set_text_color(*MUTED)
+    pdf.cell(78, 5.5, "SUBMITTED BY", new_x="LEFT", new_y="NEXT")
+    pdf.set_font("Helvetica", "B", 11.0)
+    pdf.set_text_color(*INK)
+    pdf.cell(78, 6.5, "Sagar Banik", new_x="LEFT", new_y="NEXT")
+    pdf.set_font("Helvetica", "", 9.4)
+    pdf.set_text_color(*BODY)
+    pdf.cell(78, 5.4, "Roll No: 2601060038", new_x="LEFT", new_y="NEXT")
+    pdf.cell(78, 5.4, "BCA (AI & DS) - Semester 1", new_x="LEFT", new_y="NEXT")
+    pdf.cell(78, 5.4, "Section C", new_x="LEFT", new_y="NEXT")
+
+    pdf.set_xy(right_x, y_cols)
+    pdf.set_font("Helvetica", "B", 8.8)
+    pdf.set_text_color(*MUTED)
+    pdf.cell(78, 5.5, "SUBMITTED TO", new_x="LEFT", new_y="NEXT")
+    pdf.set_font("Helvetica", "B", 10.5)
+    pdf.set_text_color(*INK)
+    pdf.cell(78, 6.2, "Vibha Kushwaha", new_x="LEFT", new_y="NEXT")
+    pdf.set_font("Helvetica", "", 9.0)
+    pdf.set_text_color(*MUTED)
+    pdf.cell(78, 4.8, "Course Instructor", new_x="LEFT", new_y="NEXT")
+    pdf.ln(1.8)
+    pdf.set_x(right_x)
+    pdf.set_font("Helvetica", "B", 10.5)
+    pdf.set_text_color(*INK)
+    pdf.cell(78, 6.0, "Lucky Verma", new_x="LEFT", new_y="NEXT")
+    pdf.set_font("Helvetica", "", 9.0)
+    pdf.set_text_color(*MUTED)
+    pdf.cell(78, 4.8, "Lab Coordinator", new_x="LEFT", new_y="NEXT")
+
+    pdf.set_y(y_cols + 46)
+    pdf.set_draw_color(*RULE)
+    pdf.set_line_width(0.3)
+    pdf.line(35, pdf.get_y(), 175, pdf.get_y())
+    pdf.ln(10)
+
+    # Compact Tech & Session Line
+    pdf.set_font("Helvetica", "", 9.0)
     pdf.set_text_color(*MUTED)
     pdf.cell(
         0,
         5.5,
-        "School of Engineering & Technology  |  BCA (AI & DS) - Semester 1",
+        "Technology Stack: Python 3.12  |  Pandas  |  Matplotlib  |  JSON & CSV  |  Pytest  |  Git",
+        align="C",
         new_x="LMARGIN",
         new_y="NEXT",
     )
-    pdf.ln(10)
+    pdf.ln(16)
 
-    pdf.set_font("Helvetica", "B", 9.8)
-    pdf.set_text_color(*TEAL)
-    pdf.cell(0, 6, "PYTHON PROGRAMMING CAPSTONE PROJECT REPORT (100 MARKS)", new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(1.5)
-
-    pdf.set_font("Helvetica", "B", 26)
-    pdf.set_text_color(*NAVY)
-    pdf.cell(0, 12.5, "Cadence", new_x="LMARGIN", new_y="NEXT")
-
-    pdf.set_font("Helvetica", "", 13.0)
-    pdf.set_text_color(*TEXT)
-    pdf.multi_cell(
-        0,
-        6.8,
-        "An Integrated Python Productivity Management, Analytics, and Visual Insights System",
-    )
-    pdf.ln(8)
-
-    pdf.auto_table(
-        headers=["Submission Field", "Details"],
-        rows=[
-            ["Student Name", "Sagar Banik"],
-            ["Roll Number", "2601060038"],
-            ["Program & Semester", "BCA (Artificial Intelligence & Data Science) - Semester 1"],
-            ["University", "K.R. Mangalam University, Gurugram"],
-            ["Course Title", "Programming for Problem Solving Using Python (CSE101, Sec-C)"],
-            ["Course Instructor", "Vibha Kushwaha"],
-            ["Lab Coordinator", "Lucky Verma"],
-            ["Academic Session", "2026 - 2027 (December 2026)"],
-            ["Technology Stack", "Python 3.12, Pandas, Matplotlib, JSON/CSV, Pytest, Git"],
-        ],
-        col_widths=(54, 120),
-        font_size=9.0,
-    )
-
-    pdf.ln(4)
+    # Understated Declaration Block
     pdf.callout_box(
-        "Student Declaration of Originality",
-        "I, Sagar Banik (Roll No: 2601060038), hereby declare that the project 'Cadence' submitted "
-        "for the CSE101 Python Programming Capstone is my own original work, developed step-by-step "
-        "across all five phases with regular Git version control, automated testing, and real "
-        "verified program outputs.",
+        "Declaration of Originality",
+        "I, Sagar Banik (Roll No: 2601060038), declare that the capstone project 'Cadence' "
+        "submitted for CSE101 (Programming for Problem Solving Using Python) is my own original "
+        "work, built step-by-step across all five phases with regular Git commits, automated "
+        "tests, and verified terminal screenshots.",
     )
+
+    pdf.set_y(-28)
+    pdf.set_font("Helvetica", "", 9.5)
+    pdf.set_text_color(*MUTED)
+    pdf.cell(0, 5.5, "Academic Session 2026 - 2027  |  December 2026", align="C")
 
     # =========================================================================
     # PAGE 2: TABLE OF CONTENTS, EXECUTIVE SUMMARY & KEY TERMS EXPLAINED
@@ -291,7 +388,7 @@ def build_report() -> Path:
         rows=[
             ["Overview", "Executive Summary & Key Terms Explained Simply", "-", "Page 2"],
             ["Section 1", "Phase 1: Task Management Design & Planning (Schema, Categories, Rules)", "20", "Pages 3 - 4"],
-            ["Section 2", "Phase 2: Implementation, File Storage, Sample Data & CLI Traces", "20", "Pages 5 - 7"],
+            ["Section 2", "Phase 2: Implementation, File Storage, Sample Data & Live Screenshots", "20", "Pages 5 - 7"],
             ["Section 3", "Phase 3: Productivity Analysis (Pandas) & Visual Charts (Matplotlib)", "20", "Pages 8 - 10"],
             ["Section 4", "Phase 4: Testing (Valid/Invalid/Boundary) & Exception Handling", "20", "Pages 11 - 12"],
             ["Section 5", "Phase 5: Execution Guide, Git History, Reflections & Conclusion", "20", "Page 13"],
@@ -556,66 +653,26 @@ def build_report() -> Path:
     )
 
     # =========================================================================
-    # PAGE 7: PHASE 2 - REAL CAPTURED CLI OUTPUT TRACES
+    # PAGE 7: PHASE 2 - REAL LIVE TERMINAL SCREENSHOTS
     # =========================================================================
     pdf.add_page()
-    pdf.section_heading("2.7 Captured CLI Execution Evidence (Real Program Output)")
+    pdf.section_heading("2.7 Live Application Screenshots (Real Terminal Output)")
     pdf.body_text(
-        "The output below was captured directly from running 'python main.py' end-to-end. It proves "
-        "menu navigation, Overdue filtering with automatic priority escalation, keyword search, "
-        "invalid input rejection, and a full Add -> Complete -> Update -> Delete workflow."
+        "The screenshots below were captured directly from running Cadence in the terminal, showing "
+        "the unified menu, Overdue filtering with automatic priority escalation, keyword search, "
+        "invalid input rejection, and valid task creation."
     )
 
-    pdf.sub_heading("Trace A: Main Menu & Overdue Filter (Option 2 -> Filter 4)")
-    trace_a = (
-        "========================================================\n"
-        "  CADENCE - Personal Productivity Management System\n"
-        "========================================================\n"
-        "  1. Add Task        2. View Tasks        3. Update Task\n"
-        "  4. Mark Completed  5. Delete Task       6. Search Tasks\n"
-        "  7. Productivity Analytics & Charts      8. Data Tools       0. Exit\n"
-        "--------------------------------------------------------\n"
-        "Select an option (0-8): 2  -> Choose filter: 4 (Overdue Only)\n"
-        "Showing 4 task(s):\n"
-        "+----+------------------------------+----------+------------------+------------+-----------------------+---------+\n"
-        "| ID | Title                        | Category | Priority         | Due Date   | Status                | Est/Act |\n"
-        "+----+------------------------------+----------+------------------+------------+-----------------------+---------+\n"
-        "| 27 | Submit Python exception...   | Academic | High->Critical   | 2026-11-28 | In Progress [OVERDUE] | 60/-    |\n"
-        "| 30 | Schedule annual eye check... | Health   | Low->Critical    | 2026-11-29 | Pending [OVERDUE]     | 20/-    |\n"
-        "| 28 | Refactor CSV export helpe... | Coding   | Medium->Critical | 2026-11-30 | Pending [OVERDUE]     | 45/-    |\n"
-        "| 29 | Review overdue peer lab...   | Project  | Low->Critical    | 2026-12-01 | Pending [OVERDUE]     | 30/-    |\n"
-        "+----+------------------------------+----------+------------------+------------+-----------------------+---------+"
+    pdf.screenshot_figure(
+        SCREENSHOTS_DIR / "01_cli_menu_and_overdue.png",
+        "Figure 1: Live Cadence Main Menu and Overdue Filter (Option 2 -> Filter 4) displaying Effective Priority escalation.",
+        width=162.0,
     )
-    pdf.code_block(trace_a, font_size=6.2)
-
-    pdf.sub_heading("Trace B: Keyword Search Across Titles & Descriptions (Option 6, Keyword: 'Pandas')")
-    trace_b = (
-        "Select an option (0-8): 6  -> Keyword: Pandas\n"
-        "Found 3 matching task(s):\n"
-        "+----+------------------------------+----------+------------------+------------+-----------------------+---------+\n"
-        "| ID | Title                        | Category | Priority         | Due Date   | Status                | Est/Act |\n"
-        "+----+------------------------------+----------+------------------+------------+-----------------------+---------+\n"
-        "| 31 | Finalize Cadence Pandas...   | Project  | High->Critical   | 2026-12-02 | In Progress           | 90/-    |\n"
-        "| 40 | Attempt full-length Pyth...  | Academic | Critical         | 2026-12-15 | Pending               | 120/-   |\n"
-        "| 21 | Build Pandas DataFrame...    | Coding   | High             | 2026-11-23 | Completed             | 90/115  |\n"
-        "+----+------------------------------+----------+------------------+------------+-----------------------+---------+"
+    pdf.screenshot_figure(
+        SCREENSHOTS_DIR / "02_cli_search_and_crud.png",
+        "Figure 2: Live Keyword Search ('Pandas'), invalid short-title rejection ([ERROR]), and valid Task #41 creation ([OK]).",
+        width=162.0,
     )
-    pdf.code_block(trace_b, font_size=6.2)
-
-    pdf.sub_heading("Trace C: Input Validation Rejection & Full CRUD Cycle (Options 1, 4, 3, 5)")
-    trace_c = (
-        "Select an option (0-8): 1  -> Title: 'X' (Too short - invalid input test)\n"
-        "[ERROR] Title must be between 3 and 100 characters.\n\n"
-        "Select an option (0-8): 1  -> Title: 'Prepare Viva Demo Script' | Project | Medium | 2026-12-03 | 45m\n"
-        "[OK] Added Task #41: 'Prepare Viva Demo Script' [Project | Base: Medium | Effective: High]\n\n"
-        "Select an option (0-8): 4  -> Task ID: 41 | Actual Effort: 50\n"
-        "[OK] Completed Task #41 on 2026-12-02 (On-Time, Actual Effort: 50m).\n\n"
-        "Select an option (0-8): 3  -> Task ID: 41 | New Title: 'Prepare Final Viva Script' (Enter to keep rest)\n"
-        "[OK] Updated Task #41: 'Prepare Final Viva Script' [Completed | Due 2026-12-03 | Effective: Medium]\n\n"
-        "Select an option (0-8): 5  -> Task ID: 41 | Confirm delete (y/N): y\n"
-        "[OK] Deleted Task #41: 'Prepare Final Viva Script'."
-    )
-    pdf.code_block(trace_c, font_size=6.6)
 
     # =========================================================================
     # PAGE 8: PHASE 3 - PRODUCTIVITY ANALYSIS (PANDAS KPIs & TABLES)
@@ -696,7 +753,7 @@ def build_report() -> Path:
     pdf.add_page()
     pdf.section_heading("3.5 Visual Insights: Weekly Trends & Category Balance")
 
-    pdf.sub_heading("Chart 1: Weekly Task Creation vs. Completion Trend")
+    pdf.sub_heading("Figure 3 (Chart 1): Weekly Task Creation vs. Completion Trend")
     pdf.image(str(CHARTS_DIR / "01_weekly_completion_trend.png"), x=30, w=150)
     pdf.ln(1.2)
     pdf.bullet("What it shows", "Compares how many tasks were added each week (navy) against how many were finished (teal).")
@@ -704,7 +761,7 @@ def build_report() -> Path:
     pdf.bullet("Practical takeaway", "The late-semester surge explains the open backlog; capping new non-essential tasks helps clear overdue work.")
 
     pdf.ln(0.5)
-    pdf.sub_heading("Chart 2: Task Status Breakdown & Completion Rate by Category")
+    pdf.sub_heading("Figure 4 (Chart 2): Task Status Breakdown & Completion Rate by Category")
     pdf.image(str(CHARTS_DIR / "02_category_status_breakdown.png"), x=30, w=150)
     pdf.ln(1.2)
     pdf.bullet("What it shows", "Stacked counts of Completed, In Progress, and Pending tasks per Category, labelled with completion %.")
@@ -717,7 +774,7 @@ def build_report() -> Path:
     pdf.add_page()
     pdf.section_heading("3.6 Visual Insights: Deadline Timeliness & Effort Accuracy")
 
-    pdf.sub_heading("Chart 3: On-Time vs. Late Completions by Base Priority")
+    pdf.sub_heading("Figure 5 (Chart 3): On-Time vs. Late Completions by Base Priority")
     pdf.image(str(CHARTS_DIR / "03_priority_ontime_vs_late.png"), x=30, w=150)
     pdf.ln(1.2)
     pdf.bullet("What it shows", "Splits completed tasks into On-Time (teal) vs. Late (coral) across all four Base Priority levels.")
@@ -725,9 +782,9 @@ def build_report() -> Path:
     pdf.bullet("Practical takeaway", "Starting High-priority technical labs 1-2 days earlier will eliminate most late submissions.")
 
     pdf.ln(0.5)
-    pdf.sub_heading("Chart 4: Estimated vs. Actual Effort (Completed Tasks by Category)")
+    pdf.sub_heading("Figure 6 (Chart 4): Estimated vs. Actual Effort (Completed Tasks by Category)")
     pdf.image(str(CHARTS_DIR / "04_effort_estimated_vs_actual.png"), x=30, w=150)
-    pdf.ln(1.5)
+    pdf.ln(1.2)
     pdf.bullet("What it shows", "Compares planned Estimated Effort (navy) against logged Actual Effort (gold) in hours for each category.")
     pdf.bullet("Key finding", "Personal and Health match estimates closely, whereas Coding (10.3h vs 8.6h) and Project (6.9h vs 6.0h) run 15-20% over.")
     pdf.bullet("Practical takeaway", "Adding a 20% buffer to Coding and Project time estimates will make weekly study plans far more realistic.")
@@ -785,60 +842,35 @@ def build_report() -> Path:
     )
 
     # =========================================================================
-    # PAGE 12: PHASE 4 - REAL TESTING & RECOVERY EVIDENCE
+    # PAGE 12: PHASE 4 - REAL TESTING & RECOVERY SCREENSHOTS
     # =========================================================================
     pdf.add_page()
-    pdf.section_heading("4.4 Automated Test Suite & Recovery Evidence")
+    pdf.section_heading("4.4 Automated Test Suite & Recovery Screenshots")
 
-    pdf.sub_heading("Automated Pytest Breakdown (58 Tests Passed)")
     pdf.auto_table(
         headers=["Test Module", "Tests", "Focus Area Covered"],
         rows=[
-            ["tests/test_models.py", "43", "Title/description/effort/date boundaries, case normalization, escalation rules, bool/float rejection"],
-            ["tests/test_storage.py", "6", "Atomic save/reload, missing file init, sample seeding, corrupt JSON .bak backup, duplicate IDs, CSV"],
+            ["tests/test_models.py", "43", "Title/description/effort/date boundaries, normalization, escalation, bool/float rejection"],
+            ["tests/test_storage.py", "6", "Atomic save/reload, missing file init, sample seeding, corrupt .bak backup, duplicate IDs, CSV"],
             ["tests/test_manager.py", "5", "CRUD flow, non-reused IDs, complete/reopen transitions, overdue-edit edge case, search/filter"],
             ["tests/test_analytics_and_visualizer.py", "4", "Controlled KPI math, 40-task sample charts, 0-task boundary, 0-completed boundary"],
-            ["Total Automated Suite", "58", "100% pass rate in ~1.5 seconds via '.venv/bin/pytest -v'"],
+            ["Total Automated Suite", "58", "100% pass rate in ~1.4 seconds via '.venv/bin/pytest -v'"],
         ],
         col_widths=(62, 16, 96),
-        font_size=8.1,
+        font_size=7.9,
+        compact=True,
     )
 
-    pdf.sub_heading("Real Evidence 1: Corrupt JSON Recovery Trace (Non-Destructive .bak)")
-    corrupt_trace = (
-        "$ .venv/bin/python main.py --data-file corrupt.json\n"
-        "[STORAGE ERROR] Storage file 'corrupt.json' contains invalid JSON:\n"
-        "                Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n"
-        "Back up the corrupt file to .bak and start fresh? (y/N): y\n"
-        "[RECOVERED] Corrupt file backed up to: corrupt.json.bak\n"
-        "[RECOVERED] Initialized a clean empty task store.\n"
-        "Select an option (0-8): 0\n"
-        "Goodbye! Stay consistent with Cadence."
+    pdf.screenshot_figure(
+        SCREENSHOTS_DIR / "03_corrupt_json_recovery.png",
+        "Figure 7: Live Corrupt JSON StorageError detection and non-destructive .bak backup recovery.",
+        width=166.0,
     )
-    pdf.code_block(corrupt_trace, font_size=7.1)
-
-    pdf.sub_heading("Real Evidence 2: Automated Pytest Execution Output (.venv/bin/pytest -v)")
-    pytest_trace = (
-        "platform linux -- Python 3.12.16, pytest-9.2.0 -- collected 58 items\n\n"
-        "tests/test_analytics_and_visualizer.py::test_empty_dataset_boundary                     PASSED [  1%]\n"
-        "tests/test_analytics_and_visualizer.py::test_zero_completed_tasks_boundary              PASSED [  3%]\n"
-        "tests/test_analytics_and_visualizer.py::test_controlled_kpi_calculations                PASSED [  5%]\n"
-        "tests/test_analytics_and_visualizer.py::test_sample_dataset_analytics_and_all_four_charts PASSED [ 6%]\n"
-        "tests/test_manager.py::test_add_get_list_and_non_reused_ids                             PASSED [  8%]\n"
-        "tests/test_manager.py::test_complete_defaults_actual_minutes_and_reopen_clears_fields   PASSED [ 10%]\n"
-        "tests/test_manager.py::test_update_overdue_task_keeps_existing_past_due_date_but_...    PASSED [ 12%]\n"
-        "tests/test_manager.py::test_missing_task_id_raises_not_found                            PASSED [ 13%]\n"
-        "tests/test_manager.py::test_search_and_overdue_filter                                   PASSED [ 15%]\n"
-        "tests/test_models.py::test_title_boundary_valid[3] / [100] & invalid[0/2/101]           PASSED [ 27%]\n"
-        "tests/test_models.py::test_effort_boundary_valid[1/1440] & invalid[0/-1/1441]           PASSED [ 44%]\n"
-        "tests/test_models.py::test_priority_escalation_and_overdue_boundaries (6 cases)         PASSED [ 56%]\n"
-        "tests/test_models.py::test_invalid_dates / test_invalid_effort_types (12 cases)         PASSED [ 87%]\n"
-        "tests/test_storage.py::test_atomic_save_and_reload                                      PASSED [ 93%]\n"
-        "tests/test_storage.py::test_corrupt_json_raises_storage_error_and_backup_recovers       PASSED [ 96%]\n"
-        "tests/test_storage.py::test_export_to_csv_includes_computed_columns                     PASSED [100%]\n\n"
-        "============================== 58 passed in 1.50s =============================="
+    pdf.screenshot_figure(
+        SCREENSHOTS_DIR / "04_pytest_58_passed.png",
+        "Figure 8: Live automated pytest execution showing verbose module checks and all 58 tests passing.",
+        width=166.0,
     )
-    pdf.code_block(pytest_trace, font_size=6.7)
 
     # =========================================================================
     # PAGE 13: PHASE 5 - EXECUTION GUIDE, GIT HISTORY, REFLECTIONS & CONCLUSION
@@ -868,9 +900,11 @@ def build_report() -> Path:
             ["5", "Phase 3", "feat(phase-3): add Pandas productivity analytics and Matplotlib chart generation"],
             ["6", "Phase 4", "test(phase-4): add valid, invalid, and boundary test suite (58 passed)"],
             ["7", "Phase 5", "docs(phase-5): add README, captured output traces, charts, and PDF report"],
+            ["8", "Phase 5", "docs(phase-5): embed real terminal screenshots and authentic academic report layout"],
         ],
         col_widths=(16, 22, 136),
         font_size=7.9,
+        compact=True,
     )
 
     pdf.sub_heading("5.3 Key Learnings & Future Enhancements")
@@ -881,9 +915,9 @@ def build_report() -> Path:
     pdf.body_text(
         "Cadence achieves every objective of the CSE101 Python Programming Capstone as one integrated, "
         "easy-to-use application. By combining structured task management, automatic deadline priority "
-        "escalation, crash-safe JSON storage, Pandas productivity metrics, four visual charts, and "
-        "58 passing automated tests, it delivers both practical daily value and clean, viva-ready "
-        "software engineering."
+        "escalation, crash-safe JSON storage, Pandas productivity metrics, four visual charts, real "
+        "verified terminal screenshots, and 58 passing automated tests, it delivers both practical "
+        "daily value and clean, viva-ready software engineering."
     )
 
     OUTPUT_PDF.parent.mkdir(parents=True, exist_ok=True)
