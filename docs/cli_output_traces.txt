@@ -1,0 +1,300 @@
+=== SECTION A: INTERACTIVE CLI WALKTHROUGH (Phase 2 & Phase 3) ===
+[INFO] First run detected: seeded 40 sample tasks into /tmp/tmp74ue625l/demo_tasks.json.
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): 
+--- View Tasks ---
+Filter: [Enter] All | [1] By Status | [2] By Category | [3] By Priority | [4] Overdue Only
+Choose filter: 
+Showing 4 task(s):
++------+----------------------------------+------------+-------------------+------------+------------------------+------------+
+| ID   | Title                            | Category   | Priority          | Due Date   | Status                 | Est/Act(m) |
++------+----------------------------------+------------+-------------------+------------+------------------------+------------+
+| 27   | Submit Python exception handl... | Academic   | High->Critical    | 2026-11-28 | In Progress [OVERDUE]  | 60/-       |
+| 30   | Schedule annual eye checkup a... | Health     | Low->Critical     | 2026-11-29 | Pending [OVERDUE]      | 20/-       |
+| 28   | Refactor CSV export helper sc... | Coding     | Medium->Critical  | 2026-11-30 | Pending [OVERDUE]      | 45/-       |
+| 29   | Review overdue peer lab feedback | Project    | Low->Critical     | 2026-12-01 | Pending [OVERDUE]      | 30/-       |
++------+----------------------------------+------------+-------------------+------------+------------------------+------------+
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): 
+--- Search Tasks ---
+Keyword (title/description, Enter for any): Filter Category (Academic, Coding, Project, Personal, Health, Enter to skip): Filter Status (Pending, In Progress, Completed, Enter to skip): Filter Base Priority (Low, Medium, High, Critical, Enter to skip): 
+Found 3 matching task(s):
++------+----------------------------------+------------+-------------------+------------+------------------------+------------+
+| ID   | Title                            | Category   | Priority          | Due Date   | Status                 | Est/Act(m) |
++------+----------------------------------+------------+-------------------+------------+------------------------+------------+
+| 31   | Finalize Cadence Pandas analy... | Project    | High->Critical    | 2026-12-02 | In Progress            | 90/-       |
+| 40   | Attempt full-length Python mo... | Academic   | Critical          | 2026-12-15 | Pending                | 120/-      |
+| 21   | Build Pandas DataFrame groupb... | Coding     | High              | 2026-11-23 | Completed              | 90/115     |
++------+----------------------------------+------------+-------------------+------------+------------------------+------------+
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): 
+--- Add New Task ---
+Title (3-100 chars): Description (optional, Enter to skip): Category (Academic, Coding, Project, Personal, Health): Base Priority (Low, Medium, High, Critical): Due Date (YYYY-MM-DD, >= today): Estimated Effort in minutes (1-1440): [ERROR] Title must be between 3 and 100 characters.
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): 
+--- Add New Task ---
+Title (3-100 chars): Description (optional, Enter to skip): Category (Academic, Coding, Project, Personal, Health): Base Priority (Low, Medium, High, Critical): Due Date (YYYY-MM-DD, >= today): Estimated Effort in minutes (1-1440): [OK] Added Task #41: 'Prepare Viva Demo Script' [Project | Base: Medium | Effective: High]
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): 
+--- Mark Task Completed ---
+Enter Task ID: Actual Effort minutes for 'Prepare Viva Demo Script' [Enter to use estimate 45m]: [OK] Completed Task #41 on 2026-12-02 (On-Time, Actual Effort: 50m).
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): 
+--- Update Task ---
+Enter Task ID: Editing Task #41: 'Prepare Viva Demo Script' [Project | Medium | Due 2026-12-03 | Completed]
+Press Enter on any field to keep its current value.
+Title [Prepare Viva Demo Script]: Description [Walk through Cadence features]: Category (Academic, Coding, Project, Personal, Health) [Project]: Base Priority (Low, Medium, High, Critical) [Medium]: Due Date (YYYY-MM-DD) [2026-12-03]: Estimated Minutes [45]: Status (Pending, In Progress, Completed) [Completed]: Actual Effort minutes [Enter for 50]: [OK] Updated Task #41: 'Prepare Final Viva Script' [Completed | Due 2026-12-03 | Effective: Medium]
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): 
+--- Delete Task ---
+Enter Task ID: Task #41: 'Prepare Final Viva Script' [Project | Completed | Due 2026-12-03]
+Are you sure you want to permanently delete this task? (y/N): [OK] Deleted Task #41: 'Prepare Final Viva Script'.
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): 
+--- Productivity Analytics & Charts ---
+
+================================================================
+  CADENCE PRODUCTIVITY SUMMARY (Pandas Analytics)
+================================================================
+  Total Tasks           : 40
+  Status Breakdown      : Completed=26, In Progress=5, Pending=9
+  Overdue Open Tasks    : 4
+  Completion Rate       : 65.0%
+  On-Time Delivery Rate : 80.8% (21 on-time, 5 late)
+  Logged Actual Effort  : 30.25 hrs (Total planned: 40.33 hrs)
+  Estimation Accuracy   : 89.7% (Actual/Est ratio: 1.10x)
+  Peak Productivity Day : Wednesday
+
+Category Breakdown:
++------------+-------+------+------+------+--------+---------+---------+
+| Category   | Total | Done | Prog | Pend | Rate % | Est (h) | Act (h) |
++------------+-------+------+------+------+--------+---------+---------+
+| Academic   |    10 |    6 |    1 |    3 |   60.0 |    8.33 |    8.50 |
+| Coding     |    10 |    7 |    1 |    2 |   70.0 |    8.58 |   10.33 |
+| Project    |     9 |    5 |    2 |    2 |   55.6 |    6.00 |    6.92 |
+| Personal   |     5 |    4 |    0 |    1 |   80.0 |    2.33 |    2.33 |
+| Health     |     6 |    4 |    1 |    1 |   66.7 |    2.17 |    2.17 |
++------------+-------+------+------+------+--------+---------+---------+
+
+Key Automated Insights:
+  1. Overall completion rate is 65.0% (26/40 tasks), with 80.8% of completed tasks finished on or before their due date.
+  2. Strongest category is Personal (80.0% completed), while Project trails at 55.6%.
+  3. Tasks take about 10.0% longer than estimated (1.10x); consider adding a small buffer to Coding and Project estimates.
+  4. Peak productivity weekday is Wednesday, recording the highest number of completed tasks.
+  5. Attention required: 4 open task(s) are Overdue (categories: Academic, Coding, Project, Health).
+
+[OK] Generated 4 chart(s) in /tmp/tmp74ue625l/charts:
+  - /tmp/tmp74ue625l/charts/01_weekly_completion_trend.png
+  - /tmp/tmp74ue625l/charts/02_category_status_breakdown.png
+  - /tmp/tmp74ue625l/charts/03_priority_ontime_vs_late.png
+  - /tmp/tmp74ue625l/charts/04_effort_estimated_vs_actual.png
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): Goodbye! Stay consistent with Cadence.
+
+=== SECTION B: CORRUPT JSON RECOVERY DEMO (Phase 4) ===
+
+[STORAGE ERROR] Storage file '/tmp/tmp74ue625l/corrupt.json' contains invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+Back up the corrupt file to .bak and start fresh? (y/N): [RECOVERED] Corrupt file backed up to: /tmp/tmp74ue625l/corrupt.json.bak
+[RECOVERED] Initialized a clean empty task store.
+
+========================================================
+  CADENCE - Personal Productivity Management System
+========================================================
+  1. Add Task
+  2. View Tasks
+  3. Update Task
+  4. Mark Task Completed
+  5. Delete Task
+  6. Search Tasks
+  7. Productivity Analytics & Charts
+  8. Data Tools (Export CSV / Reset Sample / Clear)
+  0. Exit
+--------------------------------------------------------
+Select an option (0-8): Goodbye! Stay consistent with Cadence.
+
+=== SECTION C: AUTOMATED PYTEST VERIFICATION (Phase 4) ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/sagar/Projects/Capstone/Python/projects/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sagar/Projects/Capstone/Python/projects
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 58 items
+
+tests/test_analytics_and_visualizer.py::test_empty_dataset_boundary PASSED [  1%]
+tests/test_analytics_and_visualizer.py::test_zero_completed_tasks_boundary PASSED [  3%]
+tests/test_analytics_and_visualizer.py::test_controlled_kpi_calculations PASSED [  5%]
+tests/test_analytics_and_visualizer.py::test_sample_dataset_analytics_and_all_four_charts PASSED [  6%]
+tests/test_manager.py::test_add_get_list_and_non_reused_ids PASSED       [  8%]
+tests/test_manager.py::test_complete_defaults_actual_minutes_and_reopen_clears_fields PASSED [ 10%]
+tests/test_manager.py::test_update_overdue_task_keeps_existing_past_due_date_but_rejects_new_past_date PASSED [ 12%]
+tests/test_manager.py::test_missing_task_id_raises_not_found PASSED      [ 13%]
+tests/test_manager.py::test_search_and_overdue_filter PASSED             [ 15%]
+tests/test_models.py::test_case_insensitive_normalization PASSED         [ 17%]
+tests/test_models.py::test_task_round_trip_dict PASSED                   [ 18%]
+tests/test_models.py::test_title_boundary_valid[3] PASSED                [ 20%]
+tests/test_models.py::test_title_boundary_valid[100] PASSED              [ 22%]
+tests/test_models.py::test_title_boundary_invalid[0] PASSED              [ 24%]
+tests/test_models.py::test_title_boundary_invalid[2] PASSED              [ 25%]
+tests/test_models.py::test_title_boundary_invalid[101] PASSED            [ 27%]
+tests/test_models.py::test_description_boundary PASSED                   [ 29%]
+tests/test_models.py::test_effort_boundary_valid[1_0] PASSED             [ 31%]
+tests/test_models.py::test_effort_boundary_valid[1440_0] PASSED          [ 32%]
+tests/test_models.py::test_effort_boundary_valid[1_1] PASSED             [ 34%]
+tests/test_models.py::test_effort_boundary_valid[1440_1] PASSED          [ 36%]
+tests/test_models.py::test_effort_boundary_invalid[0_0] PASSED           [ 37%]
+tests/test_models.py::test_effort_boundary_invalid[-1] PASSED            [ 39%]
+tests/test_models.py::test_effort_boundary_invalid[1441_0] PASSED        [ 41%]
+tests/test_models.py::test_effort_boundary_invalid[0_1] PASSED           [ 43%]
+tests/test_models.py::test_effort_boundary_invalid[1441_1] PASSED        [ 44%]
+tests/test_models.py::test_due_date_today_vs_yesterday_boundary PASSED   [ 46%]
+tests/test_models.py::test_priority_escalation_and_overdue_boundaries[Low-2026-12-05-Low-False] PASSED [ 48%]
+tests/test_models.py::test_priority_escalation_and_overdue_boundaries[Low-2026-12-04-Medium-False] PASSED [ 50%]
+tests/test_models.py::test_priority_escalation_and_overdue_boundaries[Medium-2026-12-02-High-False] PASSED [ 51%]
+tests/test_models.py::test_priority_escalation_and_overdue_boundaries[High-2026-12-03-Critical-False] PASSED [ 53%]
+tests/test_models.py::test_priority_escalation_and_overdue_boundaries[Critical-2026-12-03-Critical-False] PASSED [ 55%]
+tests/test_models.py::test_priority_escalation_and_overdue_boundaries[Low-2026-12-01-Critical-True] PASSED [ 56%]
+tests/test_models.py::test_completed_task_never_escalates_or_becomes_overdue PASSED [ 58%]
+tests/test_models.py::test_invalid_titles[   ] PASSED                    [ 60%]
+tests/test_models.py::test_invalid_titles[\t\n] PASSED                   [ 62%]
+tests/test_models.py::test_invalid_titles[123] PASSED                    [ 63%]
+tests/test_models.py::test_invalid_titles[None] PASSED                   [ 65%]
+tests/test_models.py::test_invalid_category_priority_status PASSED       [ 67%]
+tests/test_models.py::test_invalid_dates[2026/12/02] PASSED              [ 68%]
+tests/test_models.py::test_invalid_dates[2026-2-5] PASSED                [ 70%]
+tests/test_models.py::test_invalid_dates[2026-02-30] PASSED              [ 72%]
+tests/test_models.py::test_invalid_dates[20261202] PASSED                [ 74%]
+tests/test_models.py::test_invalid_dates[not-a-date] PASSED              [ 75%]
+tests/test_models.py::test_invalid_effort_types[True] PASSED             [ 77%]
+tests/test_models.py::test_invalid_effort_types[False] PASSED            [ 79%]
+tests/test_models.py::test_invalid_effort_types[30.5_0] PASSED           [ 81%]
+tests/test_models.py::test_invalid_effort_types[30.5_1] PASSED           [ 82%]
+tests/test_models.py::test_invalid_effort_types[abc] PASSED              [ 84%]
+tests/test_models.py::test_invalid_effort_types[] PASSED                 [ 86%]
+tests/test_models.py::test_invalid_effort_types[None] PASSED             [ 87%]
+tests/test_models.py::test_from_dict_rejects_bool_id_and_inconsistent_completion_fields PASSED [ 89%]
+tests/test_storage.py::test_missing_file_returns_empty_store PASSED      [ 91%]
+tests/test_storage.py::test_atomic_save_and_reload PASSED                [ 93%]
+tests/test_storage.py::test_ensure_initialized_seeds_from_sample PASSED  [ 94%]
+tests/test_storage.py::test_corrupt_json_raises_storage_error_and_backup_recovers PASSED [ 96%]
+tests/test_storage.py::test_duplicate_task_ids_raise_storage_error PASSED [ 98%]
+tests/test_storage.py::test_export_to_csv_includes_computed_columns PASSED [100%]
+
+============================== 58 passed in 1.44s ==============================
