@@ -1,0 +1,16 @@
+id,task,description,category,priority,due_date,status,completion_date
+1,Complete Python assignment,Finish conditional statements and loops lab sheet,Academic,High,2026-12-05,Completed,2026-12-04
+2,Prepare for Maths test,Revise matrices and determinants formulas,Academic,High,2026-12-06,Pending,
+3,Complete ML project,Clean dataset and run basic exploratory analysis,Project,Medium,2026-12-08,In Progress,
+4,Read a book,Finish chapter 4 of Atomic Habits,Personal,Low,2026-12-10,Pending,
+5,Revise SQL,Practice SELECT JOIN and GROUP BY queries,Academic,Medium,2026-12-07,Completed,2026-12-06
+6,Morning brisk walk,30-minute morning walk before classes,Health,Low,2026-11-29,Completed,2026-11-28
+7,Practice Python functions,Write 8 small menu and dictionary programs,Academic,High,2026-11-30,Completed,2026-11-29
+8,Organize study folders,Sort semester 1 PDFs and lecture notes,Personal,Low,2026-12-01,Completed,2026-11-30
+9,Build CSV storage helper,Write load and save functions using csv module,Project,High,2026-12-02,Completed,2026-12-02
+10,Statistics assignment,Calculate mean median and standard deviation,Academic,Medium,2026-12-03,Completed,2026-12-02
+11,Evening stretching routine,20 minutes of mobility and stretching,Health,Low,2026-12-05,Completed,2026-12-04
+12,Create Matplotlib charts,Plot status pie and category bar charts,Project,High,2026-12-09,In Progress,
+13,Pay library membership fee,Renew KRMU library pass for next semester,Personal,Medium,2026-12-11,Pending,
+14,Drink 3L water daily,Track daily hydration target for the week,Health,Low,2026-12-12,In Progress,
+15,Prepare Python viva notes,Summarize modules lists dictionaries and try-except,Academic,High,2026-12-14,Pending,
