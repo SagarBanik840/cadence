@@ -1,21 +1,7 @@
-# Virtual environments
 .venv/
 venv/
-
-# Python caches
 __pycache__/
-*.py[cod]
-*$py.class
+*.pyc
 .pytest_cache/
-*.egg-info/
-
-# Backups and OS files
-*.bak
 .DS_Store
-Thumbs.db
-
-
-main.py
-GLOSSARY.md
-generate_report.py
-screenshot_helper.py
+*.save

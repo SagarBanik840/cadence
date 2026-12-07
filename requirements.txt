@@ -1,7 +1,2 @@
-# Core runtime dependencies
-pandas>=2.2,<3.0
-matplotlib>=3.9,<4.0
-
-# Testing and PDF report generation
-pytest>=8.0
-fpdf2>=2.8
+pandas
+matplotlib
