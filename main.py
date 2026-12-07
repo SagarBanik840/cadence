@@ -1,5 +1,6 @@
 """Main entry point for the Productivity Management System."""
 
+from analytics import generate_charts, show_productivity_report
 from storage import load_tasks, save_tasks
 from tasks import add_task, delete_task, display_tasks, search_tasks, update_task
 
@@ -48,9 +49,9 @@ def main():
         elif choice == 5:
             search_tasks(tasks)
         elif choice == 6:
-            print("\nProductivity report will be connected in analytics.py.")
+            show_productivity_report()
         elif choice == 7:
-            print("\nCharts generator will be connected in analytics.py.")
+            generate_charts()
         elif choice == 8:
             print("\nGoodbye! Keep tracking your productivity.")
             break
