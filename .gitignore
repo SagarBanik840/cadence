@@ -1,7 +1,19 @@
+# Virtual environments
 .venv/
 venv/
+
+# Python caches
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+
+# OS & editor backups
 .DS_Store
+Thumbs.db
 *.save
+*.bak
+
+# Local-only notes & helper scripts (never push)
+GLOSSARY.md
+generate_report.py
+screenshot_helper.py
